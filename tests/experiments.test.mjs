@@ -56,3 +56,12 @@ test("every local image an experiment page references exists", () => {
     }
   }
 });
+
+test("1 BTC experiment uses the official title and avoids sats price copy", () => {
+  const page = read("experiments/i-could-be-yours-for-1-night/index.html");
+  const title = "I Could Be Yours for 1 Night, the Price Is 1 BTC";
+  assert.match(page, new RegExp(`title: "${title}"`));
+  assert.match(page, new RegExp(`<span>title</span><span>${title}</span>`));
+  assert.doesNotMatch(page, /Priced In Bitcoin, Offered In Sats/);
+  assert.doesNotMatch(page, /Offers in sats/);
+});

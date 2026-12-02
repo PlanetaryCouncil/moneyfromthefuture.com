@@ -48,6 +48,29 @@ For every feature, add:
 
 ## Changelog
 
+### 2026-12-02 - 1 BTC Experiment Title and Auction Refresh
+
+Request summary:
+User asked for the experiment title to exactly match the name printed on the auction listing, for the listing image to be centered, and for the confusing sats-price commentary to be removed.
+
+Decision:
+Use `I Could Be Yours for 1 Night, the Price Is 1 BTC` as the consistent title across page metadata, hero, auction details, and footer data. Simplify the auction section to a centered listing image with factual auction copy and no sats commentary.
+
+Files changed:
+- `experiments/i-could-be-yours-for-1-night/index.html`
+- `_data/experiments.yml`
+- `tests/experiments.test.mjs`
+- `changelog-promptlog.md`
+
+Acceptance criteria:
+- The title matches the text printed on the auction listing.
+- The listing image is centered.
+- The page no longer says `Priced In Bitcoin, Offered In Sats` or describes offers in sats.
+
+Verification:
+- Ran `node --test tests/experiments.test.mjs`: 5 tests passed.
+- Ran `npm run build`: Jekyll production build passed.
+
 ### 2026-12-02 - Astral Pirate Paragraph Link
 
 Request summary:

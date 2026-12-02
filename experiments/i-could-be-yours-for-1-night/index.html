@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "I Could Be Yours For 1 Night, The Price Is 1 BTC"
+title: "I Could Be Yours for 1 Night, the Price Is 1 BTC"
 description: A performative, interactive transmedia artwork. A 60 x 40 cm collage on auction at Pepe.X at Bitfest, with a short film and terms and conditions kept under version control on GitHub.
 permalink: /experiments/i-could-be-yours-for-1-night/
 social_image: "i-could-be-yours-WEB.jpg"
@@ -87,7 +87,9 @@ social_image: "i-could-be-yours-WEB.jpg"
   .icb .materials li { font: 400 0.84rem/1 var(--mono); padding: 0.5rem 0.7rem; background: var(--paper); border: 1px solid var(--line); }
   .icb .materials li.k { border-color: rgba(184, 79, 46, 0.45); color: var(--terra); }
 
-  .icb .listing { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+  .icb .listing { display: grid; gap: 1.6rem; justify-items: center; }
+  .icb .listing figure { width: min(100%, 24rem); }
+  .icb .listing-copy { width: min(100%, var(--col)); display: grid; gap: 1rem; }
   .icb .listing .frame { padding: 0.5rem; background: #14143a; border-color: #14143a; }
   .icb .rows { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.45rem 1rem; font: 400 0.88rem/1.55 var(--mono); }
   .icb .rows > :nth-child(odd) { color: var(--muted); }
@@ -96,8 +98,7 @@ social_image: "i-could-be-yours-WEB.jpg"
   .icb .note { border-left: 3px solid var(--ink); padding-left: 1rem; color: var(--muted); }
 
   @media (max-width: 640px) {
-    .icb .listing { grid-template-columns: minmax(0, 1fr); }
-    .icb .listing figure { max-width: 17rem; }
+    .icb .listing figure { width: min(100%, 20rem); }
     .icb .files > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   }
 </style>
@@ -107,7 +108,7 @@ social_image: "i-could-be-yours-WEB.jpg"
     <header class="icb-hero">
       <div class="shell col" style="display:grid;gap:1.2rem;justify-items:start">
         <span class="eyebrow reveal">Experiments · Performative meme realism</span>
-        <h1 class="reveal delay-1">I Could Be Yours For 1 Night. <span class="price">The Price Is 1&nbsp;BTC.</span></h1>
+        <h1 class="reveal delay-1">I Could Be Yours for 1 Night, <span class="price">the Price Is 1&nbsp;BTC</span></h1>
         <p class="lead reveal delay-2">A 60 × 40 cm collage, up for auction at Pepe.X at Bitfest. The title is the medium, and the medium is the message. It could be a meme. It could be for real. The audience doesn't know which, and that uncertainty is the work.</p>
         <div class="actions reveal delay-2">
           <a class="button button-primary" href="{{ auction_url }}" target="_blank" rel="noopener">Make an offer on Scarce City</a>
@@ -131,7 +132,7 @@ social_image: "i-could-be-yours-WEB.jpg"
       <p>The artwork isn't only the object on the wall. It is spread across three places, and each one shows you a different side of it.</p>
       <div class="doors">
         <a class="door" href="{{ video_url }}" target="_blank" rel="noopener"><span class="n">01 · Watch</span><b>The Film</b><span>A short video of the piece, on YouTube.</span></a>
-        <a class="door" href="{{ auction_url }}" target="_blank" rel="noopener"><span class="n">02 · Bid</span><b>The Auction</b><span>Scarce City, Pepe.X at Bitfest. Offers in sats.</span></a>
+        <a class="door" href="{{ auction_url }}" target="_blank" rel="noopener"><span class="n">02 · Bid</span><b>The Auction</b><span>Scarce City, Pepe.X at Bitfest.</span></a>
         <a class="door" href="{{ terms_url }}" target="_blank" rel="noopener"><span class="n">03 · Read</span><b>The Terms</b><span>Consent, scope and a tribunal, version-controlled on GitHub.</span></a>
       </div>
     </section>
@@ -152,7 +153,7 @@ social_image: "i-could-be-yours-WEB.jpg"
         It could be <span class="a">a meme</span>.<br>It could be <span class="b">for real</span>.
       </div>
       <p>The genre is mindfuck and performative meme realism. The engine is <b>hyperstition</b>, not superstition: a fiction that makes itself real by being believed and acted on. Self-fulfilling prophecies. Memes that turn into facts.</p>
-      <p>The sentence on the label does the work. Read once, it sounds like an offer. Read again, it is a hypothetical: <i>could</i>. Then you see the price is in bitcoin, and you start to wonder whether anyone will actually pay it. Whatever you decide, you've already joined in. Buyers don't just own this piece. They become part of it.</p>
+      <p>The sentence on the label does the work. Read once, it sounds like an offer. Read again, it is a hypothetical: <i>could</i>. Then you see the title names 1 BTC, and you start to wonder whether anyone will actually pay it. Whatever you decide, you've already joined in. Buyers don't just own this piece. They become part of it.</p>
       <p class="note">This is the second experiment on this site. The <a href="{{ '/experiments/self-signed-artwork/' | relative_url }}">first</a> is a picture that contains the number describing itself. This one contains the conversation that decided whether it was allowed to exist.</p>
     </section>
 
@@ -218,16 +219,16 @@ social_image: "i-could-be-yours-WEB.jpg"
 
     <section class="shell col" aria-labelledby="auction">
       <span class="label">02 · The auction</span>
-      <h2 id="auction">Priced In Bitcoin, Offered In Sats.</h2>
+      <h2 id="auction">The Auction.</h2>
       <div class="listing">
         <figure>
-          <div class="frame"><img src="{{ base }}auction-listing.jpg" alt="Screenshot of the Scarce City listing: the artwork, a Make Offer form in sats, an empty Bids panel, and the description." width="385" height="645" loading="lazy"></div>
+          <div class="frame"><img src="{{ base }}auction-listing.jpg" alt="Screenshot of the Scarce City listing: the artwork, a Make Offer form, an empty Bids panel, and the description." width="385" height="645" loading="lazy"></div>
           <figcaption><span>The listing, November 2026</span></figcaption>
         </figure>
-        <div style="display:grid;gap:1rem;align-content:start">
-          <p style="margin:0">The piece is listed on Scarce City, the Bitcoin-native auction house, in the Pepe.X at Bitfest collection. The title says 1 BTC. The offer box takes any amount in satoshis. The gap between the two is where the performance happens.</p>
+        <div class="listing-copy">
+          <p style="margin:0">The piece is listed on Scarce City, the Bitcoin-native auction house, in the Pepe.X at Bitfest collection. The full title is the offer: 1 BTC.</p>
           <div class="rows">
-            <span>title</span><span>I could be yours for 1 night, the price is 1 BTC</span>
+            <span>title</span><span>I Could Be Yours for 1 Night, the Price Is 1 BTC</span>
             <span>artist</span><span>Marsita · MoneyFromTheFuture.com</span>
             <span>collection</span><span>Pepe.X at Bitfest</span>
             <span>size</span><span>60 × 40 × 1 cm · 1 kg</span>
