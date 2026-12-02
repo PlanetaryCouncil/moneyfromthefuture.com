@@ -107,3 +107,8 @@ test("Bitfest is an in-person limited release, not a basket product", () => {
     "This limited series of 42 will be sold in person in Manchester. Any remaining pieces will be offered on the website.",
   );
 });
+
+test("Astral Pirate author description links to its Paragraph post", () => {
+  const source = fs.readFileSync(path.join(ARTWORKS_DIR, "09-astral-pirate.md"), "utf8");
+  assert.match(source, /\[Astral Pirate Hacker Ninja\]\(https:\/\/paragraph\.com\/@dearmoon\/astral-pirate-hacker-ninja\)/);
+});

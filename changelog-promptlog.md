@@ -48,6 +48,27 @@ For every feature, add:
 
 ## Changelog
 
+### 2026-12-02 - Astral Pirate Paragraph Link
+
+Request summary:
+User asked for the `Astral Pirate Hacker Ninja` author text on artwork 09 to link to its Paragraph post.
+
+Decision:
+Use the existing Markdown-rendered author description to add one direct external link without changing the product title or catalog data.
+
+Files changed:
+- `_artworks/09-astral-pirate.md`
+- `tests/content-artworks.test.mjs`
+- `changelog-promptlog.md`
+
+Acceptance criteria:
+- The Astral Pirate author description links to the supplied Paragraph post.
+- Artwork title, product URL, and basket data remain unchanged.
+
+Verification:
+- Ran the focused Astral Pirate content regression test successfully.
+- Full `npm test` is currently blocked by a separate uncommitted artwork 46 preview-image rename: its record references the deleted `46-iceland-eclipse-v3-1000-v2-SUPER-GOOD-WEB.png` while an untracked `.jpg` replacement exists.
+
 ### 2026-11-26 - Experiments: I Could Be Yours For 1 Night, The Price Is 1 BTC
 
 Request summary:
