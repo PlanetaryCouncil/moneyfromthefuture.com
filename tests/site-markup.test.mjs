@@ -8,6 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
 const defaultLayout = read("_layouts/default.html");
+const indexHtml = read("index.html");
 const artworkLayout = read("_layouts/artwork.html");
 const basket = read("investment-art/basket.html");
 const artViewer = read("art-viewer.js");
@@ -34,6 +35,28 @@ test("header no longer carries the About/Policies/Social/Blog nav links", () => 
   for (const label of ["About Us", "Policies", "Social", "Blog"]) {
     assert.doesNotMatch(header, new RegExp(`>${label}<`), `header still links to ${label}`);
   }
+});
+
+test("header surfaces the Experiments menu link", () => {
+  assert.match(header, /class="nav-link"[^>]*href="\{\{ '\/experiments\/' \| relative_url \}\}"/);
+  assert.match(header, />Experiments</);
+});
+
+// ---- homepage hero slideshow ----
+test("hero carousel offers fullscreen and a speed slider", () => {
+  const hero = indexHtml.match(/<div class="hero-carousel"[\s\S]*?data-hero-progress><\/span>\s*<\/div>\s*<\/div>/)[0];
+  assert.match(hero, /data-hero-fullscreen/);
+  assert.match(hero, /class="hero-carousel-speed"/);
+  assert.match(hero, /type="range"[^>]*data-hero-speed/);
+  assert.match(hero, /data-hero-speed-label/);
+});
+
+test("shop script wires hero fullscreen and live speed control", () => {
+  assert.match(shopScript, /\[data-hero-fullscreen\]/);
+  assert.match(shopScript, /\[data-hero-speed\]/);
+  assert.match(shopScript, /requestFullscreen/);
+  assert.match(shopScript, /fullscreenchange/);
+  assert.match(shopScript, /let intervalMs/); // interval must be reassignable for the slider
 });
 
 // ---- footer social (first-class) ----

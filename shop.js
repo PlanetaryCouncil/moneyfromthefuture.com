@@ -740,7 +740,7 @@ function initHeroRotation() {
 
   if (images.length < 2) return;
 
-  const intervalMs = Number(hero.dataset.heroInterval || 5000);
+  let intervalMs = Number(hero.dataset.heroInterval || 5000);
   const fadeMs = 420;
   let index = 0;
   let timer = null;
@@ -749,6 +749,9 @@ function initHeroRotation() {
   const counter = hero.querySelector("[data-hero-counter]");
   const prevButton = hero.querySelector("[data-hero-prev]");
   const nextButton = hero.querySelector("[data-hero-next]");
+  const fullscreenButton = hero.querySelector("[data-hero-fullscreen]");
+  const speedInput = hero.querySelector("[data-hero-speed]");
+  const speedLabel = hero.querySelector("[data-hero-speed-label]");
 
   if (!heroArt) return;
 
@@ -805,6 +808,52 @@ function initHeroRotation() {
       advance(1);
       scheduleNext();
     });
+  }
+
+  // Speed slider: seconds per slide, like a volume slider. Updates live.
+  if (speedInput) {
+    const applySpeed = () => {
+      const seconds = Math.max(1, Number(speedInput.value) || 5);
+      intervalMs = seconds * 1000;
+      if (speedLabel) speedLabel.textContent = `${seconds}s`;
+      restartProgress();
+      scheduleNext();
+    };
+    speedInput.addEventListener("input", applySpeed);
+    applySpeed();
+  }
+
+  // Fullscreen: show the slideshow edge-to-edge. Falls back to the WebKit prefix.
+  if (fullscreenButton) {
+    const requestFs = (el) =>
+      (el.requestFullscreen && el.requestFullscreen()) ||
+      (el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+    const exitFs = () =>
+      (document.exitFullscreen && document.exitFullscreen()) ||
+      (document.webkitExitFullscreen && document.webkitExitFullscreen());
+    const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+    fullscreenButton.addEventListener("click", () => {
+      try {
+        if (fsElement()) exitFs();
+        else requestFs(hero);
+      } catch (_) {
+        /* fullscreen not available — ignore */
+      }
+    });
+
+    const syncFullscreen = () => {
+      const active = fsElement() === hero;
+      hero.classList.toggle("is-fullscreen", active);
+      fullscreenButton.setAttribute(
+        "aria-label",
+        active ? "Exit fullscreen slideshow" : "View slideshow fullscreen",
+      );
+      fullscreenButton.textContent = active ? "✕" : "⛶";
+      restartProgress();
+    };
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    document.addEventListener("webkitfullscreenchange", syncFullscreen);
   }
 
   updateCounter();

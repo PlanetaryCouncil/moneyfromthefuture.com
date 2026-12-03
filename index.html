@@ -39,7 +39,13 @@ description: Money From The Future online shop.
           <button class="hero-carousel-button" type="button" data-hero-prev aria-label="Previous artwork">&lt;</button>
           <span class="hero-carousel-counter" data-hero-counter>01 / {{ artworks.size }}</span>
           <button class="hero-carousel-button" type="button" data-hero-next aria-label="Next artwork">&gt;</button>
+          <button class="hero-carousel-button hero-carousel-fullscreen" type="button" data-hero-fullscreen aria-label="View slideshow fullscreen">⛶</button>
         </div>
+        <label class="hero-carousel-speed" data-hero-speed-wrap>
+          <span class="hero-carousel-speed-text">Speed</span>
+          <input class="hero-carousel-speed-range" type="range" min="1" max="15" step="1" value="5" data-hero-speed aria-label="Seconds per slide">
+          <span class="hero-carousel-speed-value" data-hero-speed-label>5s</span>
+        </label>
         <div class="hero-carousel-progress" aria-hidden="true">
           <span class="hero-carousel-progress-fill" data-hero-progress></span>
         </div>

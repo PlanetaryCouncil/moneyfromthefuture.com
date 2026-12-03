@@ -73,6 +73,17 @@ img { display: block; max-width: 100%; }
   padding-top: 0.08rem;
 }
 nav { display: flex; align-items: center; gap: 1.3rem; color: var(--muted); font-size: 0.95rem; }
+.nav-link {
+  color: var(--ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms ease;
+}
+.nav-link:hover, .nav-link:focus-visible { border-bottom-color: var(--ink); }
 .currency-switcher {
   display: inline-flex;
   align-items: center;
@@ -246,6 +257,56 @@ h2 { font-size: clamp(2.6rem, 6vw, 4.8rem); }
 @keyframes heroProgress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+/* Speed slider — like a volume slider; hidden normally, shown in fullscreen. */
+.hero-carousel-speed {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero-carousel-speed-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.hero-carousel-speed-value {
+  min-width: 2.4rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hero-carousel-fullscreen { font-size: 1.1rem; }
+/* Fullscreen slideshow: edge-to-edge art on a dark backdrop with controls below. */
+.hero-carousel:fullscreen,
+.hero-carousel.is-fullscreen {
+  background: #0d0b09;
+  padding: clamp(1rem, 3vmin, 2.5rem);
+  gap: 1.1rem;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  place-content: stretch;
+}
+.hero-carousel:fullscreen .hero-carousel-art,
+.hero-carousel.is-fullscreen .hero-carousel-art {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #0d0b09;
+}
+.hero-carousel:fullscreen .hero-carousel-speed,
+.hero-carousel.is-fullscreen .hero-carousel-speed { display: flex; }
+.hero-carousel:fullscreen .hero-carousel-counter,
+.hero-carousel:fullscreen .hero-carousel-button,
+.hero-carousel.is-fullscreen .hero-carousel-counter,
+.hero-carousel.is-fullscreen .hero-carousel-button {
+  background: rgba(255, 251, 245, 0.12);
+  color: #fff7ea;
+  border-color: rgba(255, 247, 234, 0.25);
 }
 .section-head {
   display: flex;

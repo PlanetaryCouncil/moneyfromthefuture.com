@@ -37,6 +37,9 @@ social_image: "i-could-be-yours-WEB.jpg"
 
   .icb-hero { display: grid; gap: 1.6rem; padding: 3rem 0 0; }
   .icb figure { margin: 0; display: grid; gap: 0.7rem; }
+  /* Centre the full-width "shell" figures (hero, plates) under the text column —
+     .icb figure's margin:0 would otherwise override .shell's margin:0 auto. */
+  .icb figure.shell { margin-inline: auto; }
   .icb .frame { background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 1rem; }
   .icb .frame img { width: 100%; height: auto; display: block; }
   .icb figcaption { font: 400 0.82rem/1.5 var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; }
