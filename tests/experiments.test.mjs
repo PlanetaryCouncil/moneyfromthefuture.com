@@ -57,11 +57,47 @@ test("every local image an experiment page references exists", () => {
   }
 });
 
+const BTC_PAGE = "experiments/i-could-be-yours-for-1-night/index.html";
+const BTC_ADDRESS = "1GEnesisReVCQG641yERVQgStUvqH6S9U2";
+
 test("1 BTC experiment uses the official title and avoids sats price copy", () => {
-  const page = read("experiments/i-could-be-yours-for-1-night/index.html");
-  const title = "I Could Be Yours for 1 Night, the Price Is 1 BTC";
+  const page = read(BTC_PAGE);
+  const title = "I could be yours for 1 night, the price is 1 BTC";
   assert.match(page, new RegExp(`title: "${title}"`));
   assert.match(page, new RegExp(`<span>title</span><span>${title}</span>`));
+  assert.match(read("_data/experiments.yml"), new RegExp(`title: ${title}`));
   assert.doesNotMatch(page, /Priced In Bitcoin, Offered In Sats/);
   assert.doesNotMatch(page, /Offers in sats/);
+});
+
+test("1 BTC experiment is paid directly, not through the Scarce City auction", () => {
+  const page = read(BTC_PAGE);
+  assert.doesNotMatch(page, /scarce\.city/i);
+  assert.doesNotMatch(page, /Make an offer/i);
+  assert.match(page, new RegExp(`btc_address = '${BTC_ADDRESS}'`));
+  assert.match(page, /'bitcoin:' \| append: btc_address \| append: '\?amount=1&/);
+  assert.match(page, /href="#pay">Pay 1 BTC</);
+  assert.match(page, /id="pay"/);
+  assert.match(page, /data-copy-btc/);
+  // The visibly highlighted address must spell the real one.
+  const shown = page.match(/<code class="pay-address"[^>]*>([\s\S]*?)<\/code>/)[1].replace(/<[^>]+>/g, "");
+  assert.equal(shown, BTC_ADDRESS);
+});
+
+test("payment address is a valid Bitcoin address (Base58Check), so a typo can't lose funds", () => {
+  const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  let n = 0n;
+  for (const c of BTC_ADDRESS) {
+    const i = ALPHABET.indexOf(c);
+    assert.ok(i >= 0, `invalid base58 character ${c}`);
+    n = n * 58n + BigInt(i);
+  }
+  let hex = n.toString(16);
+  if (hex.length % 2) hex = `0${hex}`;
+  const leadingZeros = BTC_ADDRESS.match(/^1*/)[0].length;
+  const bytes = Buffer.concat([Buffer.alloc(leadingZeros), Buffer.from(hex, "hex")]);
+  assert.equal(bytes.length, 25, "P2PKH address must decode to 25 bytes");
+  const sha = (b) => crypto.createHash("sha256").update(b).digest();
+  const checksum = sha(sha(bytes.subarray(0, 21))).subarray(0, 4);
+  assert.ok(checksum.equals(bytes.subarray(21)), "address checksum does not match");
 });

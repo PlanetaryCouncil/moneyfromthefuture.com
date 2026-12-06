@@ -73,8 +73,7 @@ test("jekyll production build compiles and emits the key pages", (t) => {
   for (const rel of [
     "experiments/index.html",
     "experiments/self-signed-artwork/index.html",
-    "experiments/i-could-be-yours-for-1-night/index.html",
-    "experiments/i-could-be-yours-for-1-night/auction-listing.jpg"
+    "experiments/i-could-be-yours-for-1-night/index.html"
   ]) {
     assert.ok(fs.existsSync(path.join(DEST, rel)), `build did not emit ${rel}`);
   }
@@ -86,7 +85,7 @@ test("jekyll production build compiles and emits the key pages", (t) => {
   assert.match(indexHtml, /class="footer-experiments"/);
   const icb = fs.readFileSync(path.join(DEST, "experiments/i-could-be-yours-for-1-night/index.html"), "utf8");
   assert.match(icb, /<meta property="og:image" content="https:\/\/moneyfromthefuture\.com\/images\/i-could-be-yours-WEB\.jpg">/);
-  for (const href of ["scarce.city/auctions/i-could-be-yours-for-1-night-the-price-is-1-btc", "github.com/PlanetaryCouncil/terms-and-conditions", "youtube-nocookie.com/embed/TgF-JVZIEf8"]) {
+  for (const href of ["bitcoin:1GEnesisReVCQG641yERVQgStUvqH6S9U2?amount=1&", "github.com/PlanetaryCouncil/terms-and-conditions", "youtube-nocookie.com/embed/TgF-JVZIEf8"]) {
     assert.ok(icb.includes(href), `1 BTC page is missing ${href}`);
   }
   assert.match(indexHtml, /i-could-be-yours-for-1-night/, "footer should list the 1 BTC experiment");

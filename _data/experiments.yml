@@ -1,9 +1,9 @@
 # Experiments listed in the footer and on /experiments/. Newest first.
 # url: page permalink · image: file in /images/ (2:1 crop is applied) · blurb: one line.
-- title: I Could Be Yours for 1 Night, the Price Is 1 BTC
+- title: I could be yours for 1 night, the price is 1 BTC
   url: /experiments/i-could-be-yours-for-1-night/
   image: i-could-be-yours-WEB.jpg
-  blurb: A collage on auction for 1 BTC. A meme, or for real? The terms and conditions live on GitHub.
+  blurb: A collage priced at 1 BTC, paid straight to one address. A meme, or for real? The terms and conditions live on GitHub.
   date: 2026-11-26
 - title: Self-Signed Artwork
   url: /experiments/self-signed-artwork/
