@@ -4,7 +4,7 @@ order: 46
 slug: 46-iceland-eclipse
 title: "Iceland Eclipse"
 image: "46-iceland-eclipse-v3-1000-v2-SUPER-GOOD.png"
-preview_image: "46-iceland-eclipse-v3-1000-v2-SUPER-GOOD-WEB.png"
+preview_image: "46-iceland-eclipse-v3-1000-v2-SUPER-GOOD-WEB.jpg"
 description_author: "Limited edition of 1000, that's why the number."
 description_ai: |
   **Iceland Eclipse** turns a rare celestial moment into a black-and-gold future banknote. A total solar eclipse hangs above Icelandic mountains, waterfalls and glowing rivers while green aurora lights ripple across the sky like energy curtains from another dimension.
